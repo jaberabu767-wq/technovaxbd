@@ -11,5 +11,18 @@
   "wait": 10,
   "passHash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"
  },
- "apps": []
+ "apps": [
+  {
+   "id": "moviebox-plus",
+   "name": "Movie Box+",
+   "icon": "",
+   "cat": "Apps",
+   "ver": "",
+   "size": "65.77MB",
+   "android": "11+",
+   "link": "",
+   "desc": "",
+   "img": "https://jaberabu767-wq.github.io/technovaxbd/icons/moviebox-plus-1797159692274.jpg"
+  }
+ ]
 }
