@@ -13,17 +13,6 @@
  },
  "apps": [
   {
-   "id": "app-one",
-   "name": "অ্যাপ ওয়ান",
-   "icon": "🎮",
-   "cat": "গেম",
-   "ver": "1.0",
-   "size": "25 MB",
-   "android": "8+",
-   "desc": "এখানে অ্যাপের বর্ণনা লিখুন।",
-   "link": "https://example.com/app1.apk"
-  },
-  {
    "id": "app-two",
    "name": "অ্যাপ টু",
    "icon": "🛠️",
