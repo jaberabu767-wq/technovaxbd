@@ -117,6 +117,25 @@ function detail(a){
 }
 
 /* ===== অ্যাডমিন প্যানেল (লিংক: আপনার-সাইট/#tn-admin) ===== */
+var note="";
+function tok(){ try{ return localStorage.getItem("tn_tok")||""; }catch(e){ return ""; } }
+function siteBase(){ return location.origin+location.pathname.replace(/[^\/]*$/,""); }
+function toB64(file){ return new Promise(function(res,rej){ var f=new FileReader(); f.onload=function(){ res(f.result.split(",")[1]); }; f.onerror=rej; f.readAsDataURL(file); }); }
+function ghPut(path,b64,msg){
+  var o=location.hostname.split(".")[0], r=location.pathname.split("/")[1];
+  var url="https://api.github.com/repos/"+o+"/"+r+"/contents/"+path, h={Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"};
+  return fetch(url,{headers:h}).then(function(x){ return x.ok?x.json():{}; }).then(function(cur){
+    var body={message:msg,content:b64}; if(cur.sha) body.sha=cur.sha;
+    return fetch(url,{method:"PUT",headers:h,body:JSON.stringify(body)});
+  }).then(function(x){ if(!x.ok) throw new Error(x.status); return x.json(); });
+}
+function publishData(){ return ghPut("data.json",btoa(unescape(encodeURIComponent(JSON.stringify(D,null,1)))),"Update data").then(function(){ try{ localStorage.removeItem("tn_draft"); }catch(e){} }); }
+function pub(){
+  save();
+  if(!tok()){ note="⚠️ শুধু এই ব্রাউজারে সেভ হয়েছে। সবার জন্য সেটিংসে GitHub টোকেন দিন।"; adminHome(); return; }
+  note="⏳ সাইটে পাবলিশ হচ্ছে..."; adminHome();
+  publishData().then(function(){ note="✅ পাবলিশ হয়েছে। ১-২ মিনিট পর সবাই দেখবে।"; }).catch(function(e){ note="❌ পাবলিশ হয়নি ("+e.message+")। টোকেন ও অনুমতি দেখুন।"; }).then(function(){ if(authed) adminHome(); });
+}
 function sha(s){ return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join(""); }); }
 function admin(){
   if(!authed){
@@ -129,30 +148,35 @@ function admin(){
 function adminHome(){
   var h='<div class="card"><h3>⚙️ অ্যাডমিন প্যানেল</h3><div class="tabs"><button id="nw">+ নতুন অ্যাপ</button><button class="g" id="st">সেটিংস</button><button class="g" id="ex">এক্সপোর্ট</button><button class="g" id="lo">লগআউট</button></div>';
   D.apps.forEach(function(a,i){ h+='<div class="row"><div class="t">'+esc(a.icon)+' '+esc(a.name)+'<br><span class="meta">'+esc(a.cat)+' • '+esc(a.ver)+'</span></div><button class="g" data-e="'+i+'">এডিট</button><button class="r" data-d="'+i+'">মুছুন</button></div>'; });
-  view.innerHTML=h+'</div><div class="warn">এখানকার পরিবর্তন শুধু আপনার এই ব্রাউজারে দেখা যাবে। সবার জন্য চালু করতে "এক্সপোর্ট" থেকে ডেটা কপি করে ফাইলে বসান।</div>';
+  view.innerHTML=h+'</div><div class="warn">'+esc(note||(tok()?"✅ GitHub যুক্ত আছে। সেভ করলেই সাইটে পাবলিশ হবে।":"⚠️ GitHub টোকেন নেই। সেটিংসে টোকেন দিলে সরাসরি সাইটে পাবলিশ হবে।"))+'</div>';
   $("#nw").onclick=function(){ appForm(-1); }; $("#st").onclick=settings; $("#ex").onclick=exportData;
   $("#lo").onclick=function(){ authed=false; location.hash="home"; };
   view.querySelectorAll("[data-e]").forEach(function(b){ b.onclick=function(){ appForm(+b.dataset.e); }; });
-  view.querySelectorAll("[data-d]").forEach(function(b){ b.onclick=function(){ var i=+b.dataset.d; if(b.dataset.c){ D.apps.splice(i,1); save(); adminHome(); } else { b.dataset.c=1; b.textContent="নিশ্চিত?"; } }; });
+  view.querySelectorAll("[data-d]").forEach(function(b){ b.onclick=function(){ var i=+b.dataset.d; if(b.dataset.c){ D.apps.splice(i,1); pub(); } else { b.dataset.c=1; b.textContent="নিশ্চিত?"; } }; });
 }
 var FIELDS=[["id","আইডি (ইংরেজি অক্ষর/হাইফেন)"],["name","অ্যাপের নাম"],["icon","আইকন (ইমোজি)"],["cat","ক্যাটাগরি"],["ver","ভার্সন"],["size","সাইজ"],["android","Android ভার্সন"],["link","APK ডাউনলোড লিংক"]];
 function appForm(i){
   var a=i>=0?D.apps[i]:{icon:"📱"}, h='<div class="card"><h3>'+(i>=0?"অ্যাপ এডিট":"নতুন অ্যাপ")+'</h3>';
   FIELDS.forEach(function(f){ h+='<label>'+f[1]+'</label><input id="f_'+f[0]+'" value="'+esc(a[f[0]])+'">'; });
-  h+='<label>বর্ণনা</label><textarea id="f_desc" rows="3">'+esc(a.desc)+'</textarea><button id="sv">সেভ</button> <button class="g" id="cn">বাতিল</button><p class="note" id="msg"></p></div>';
+  h+='<label>বর্ণনা</label><textarea id="f_desc" rows="3">'+esc(a.desc)+'</textarea><label>APK ফাইল আপলোড (দিলে ডাউনলোড লিংক নিজে বসবে)</label><input id="f_file" type="file" accept=".apk"><button id="sv">সেভ</button> <button class="g" id="cn">বাতিল</button><p class="note" id="msg"></p></div>';
   view.innerHTML=h; $("#cn").onclick=adminHome;
   $("#sv").onclick=function(){ var o={}; FIELDS.forEach(function(f){ o[f[0]]=$("#f_"+f[0]).value.trim(); }); o.desc=$("#f_desc").value.trim();
     if(!/^[a-z0-9-]+$/i.test(o.id)||!o.name){ $("#msg").textContent="আইডি (শুধু ইংরেজি অক্ষর, সংখ্যা, হাইফেন) ও নাম দিন"; return; }
     if(D.apps.some(function(x,k){ return x.id===o.id&&k!==i; })){ $("#msg").textContent="এই আইডি আগে ব্যবহার হয়েছে"; return; }
-    if(i>=0) D.apps[i]=o; else D.apps.push(o); save(); adminHome(); };
+    var fl=$("#f_file").files[0];
+    function fin(){ if(i>=0) D.apps[i]=o; else D.apps.push(o); pub(); }
+    if(!fl){ fin(); return; }
+    if(!tok()){ $("#msg").textContent="APK আপলোডের জন্য আগে সেটিংসে GitHub টোকেন দিন"; return; }
+    var nm=o.id+"-"+Date.now()+".apk"; $("#msg").textContent="⏳ আপলোড হচ্ছে, অপেক্ষা করুন..."; $("#sv").disabled=true;
+    toB64(fl).then(function(b){ return ghPut("apks/"+nm,b,"Upload "+nm); }).then(function(){ o.link=siteBase()+"apks/"+nm; if(!o.size) o.size=(fl.size/1048576).toFixed(1)+" MB"; fin(); }).catch(function(e){ $("#msg").textContent="❌ আপলোড হয়নি ("+e.message+")"; $("#sv").disabled=false; }); };
 }
 function settings(){
   var s=D.site;
-  view.innerHTML='<div class="card"><h3>সাইট সেটিংস</h3><label>সাইটের নাম</label><input id="n" value="'+esc(s.name)+'"><label>ট্যাগলাইন</label><input id="t" value="'+esc(s.tagline)+'"><label>Telegram লিংক</label><input id="tg" value="'+esc(s.telegram)+'"><label>অ্যাড লিংক ১</label><input id="a0" value="'+esc(s.ads[0])+'"><label>অ্যাড লিংক ২</label><input id="a1" value="'+esc(s.ads[1])+'"><label>অ্যাড লিংক ৩</label><input id="a2" value="'+esc(s.ads[2])+'"><label>অপেক্ষার সময় (সেকেন্ড)</label><input id="w" type="number" value="'+esc(s.wait)+'"><label>নতুন পাসওয়ার্ড (না বদলাতে চাইলে খালি রাখুন)</label><input id="np" type="password"><button id="sv">সেভ</button> <button class="g" id="cn">বাতিল</button></div>';
+  view.innerHTML='<div class="card"><h3>সাইট সেটিংস</h3><label>সাইটের নাম</label><input id="n" value="'+esc(s.name)+'"><label>ট্যাগলাইন</label><input id="t" value="'+esc(s.tagline)+'"><label>Telegram লিংক</label><input id="tg" value="'+esc(s.telegram)+'"><label>অ্যাড লিংক ১</label><input id="a0" value="'+esc(s.ads[0])+'"><label>অ্যাড লিংক ২</label><input id="a1" value="'+esc(s.ads[1])+'"><label>অ্যাড লিংক ৩</label><input id="a2" value="'+esc(s.ads[2])+'"><label>অপেক্ষার সময় (সেকেন্ড)</label><input id="w" type="number" value="'+esc(s.wait)+'"><label>নতুন পাসওয়ার্ড (না বদলাতে চাইলে খালি রাখুন)</label><input id="np" type="password"><label>GitHub টোকেন (সরাসরি পাবলিশ ও APK আপলোডের জন্য)</label><input id="tk" type="password" value="'+esc(tok())+'"><button id="sv">সেভ</button> <button class="g" id="cn">বাতিল</button></div>';
   $("#cn").onclick=adminHome;
   $("#sv").onclick=function(){ s.name=$("#n").value.trim()||s.name; s.tagline=$("#t").value.trim(); s.telegram=$("#tg").value.trim();
     s.ads=[$("#a0").value.trim(),$("#a1").value.trim(),$("#a2").value.trim()]; s.wait=Math.max(3,+$("#w").value||10);
-    var p=$("#np").value; function fin(){ save(); applySite(); adminHome(); } if(p) sha(p).then(function(h){ s.passHash=h; fin(); }); else fin(); };
+    var p=$("#np").value; function fin(){ try{ localStorage.setItem("tn_tok",$("#tk").value.trim()); }catch(e){} applySite(); pub(); } if(p) sha(p).then(function(h){ s.passHash=h; fin(); }); else fin(); };
 }
 function exportData(){
   view.innerHTML='<div class="card"><h3>এক্সপোর্ট</h3><p class="meta">নিচের লেখা কপি করে ফাইলের <b>var DATA = ...;</b> অংশের বদলে বসান।</p><textarea id="ta" rows="12" readonly>var DATA = '+esc(JSON.stringify(D,null,1))+';</textarea><button id="cp">কপি করুন</button> <button class="g" id="cn">ফিরে যান</button> <button class="r" id="rs">ড্রাফট মুছুন</button><p class="note" id="msg"></p></div>';
@@ -169,7 +193,8 @@ function route(){
   else { document.title=D.site.name; home(); }
 }
 D=load(); applySite();
-window.addEventListener("hashchange",route); route();
+window.addEventListener("hashchange",route);
+fetch("data.json?"+Date.now()).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.apps&&j.site){ DATA=j; D=load(); } }).catch(function(){}).then(function(){ applySite(); route(); });
 </script>
 </body>
 </html>
