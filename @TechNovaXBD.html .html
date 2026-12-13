@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>TechNovaXBD</title>
+<meta name="claude:search" content="TechNovaXBD is a stylish Bengali Android app download website with a dark neon look. Home page has a searchable app grid with categories. Each app page unlocks its download after joining Telegram and opening three ad links. Includes a password-protected admin panel to add, edit and delete apps and export the data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef1fa;--card:#fff;--text:#141a2b;--muted:#64708a;--line:#dde2f0;--a1:#06b6d4;--a2:#7c3aed;--ok:#16a34a;--glow:rgba(124,58,237,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b16;--card:#101729;--text:#eef2ff;--muted:#8d9ab8;--line:#222d48;--ok:#34d399;--glow:rgba(124,58,237,.35)}}
+:root[data-theme="dark"]{--bg:#070b16;--card:#101729;--text:#eef2ff;--muted:#8d9ab8;--line:#222d48;--ok:#34d399;--glow:rgba(124,58,237,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);background-image:radial-gradient(600px 300px at 80% -50px,var(--glow),transparent);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali","Segoe UI",sans-serif;line-height:1.5}
+header{backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.in,.wrap{max-width:780px;margin:0 auto;padding:12px 16px}
+.wrap{padding-bottom:30px}
+.logo{font-size:22px;font-weight:800;letter-spacing:.3px;text-decoration:none;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.tag{font-size:12px;color:var(--muted);margin:0}
+.hero{border-radius:20px;padding:22px 18px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,var(--a2),var(--a1));box-shadow:0 10px 30px var(--glow)}
+.hero h2{margin:0 0 4px;font-size:20px}.hero p{margin:0;opacity:.9;font-size:14px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;margin-bottom:10px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.chip{flex:none;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:13px;cursor:pointer}
+.chip.on{background:linear-gradient(90deg,var(--a1),var(--a2));border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center;text-decoration:none;color:var(--text);display:block;transition:.2s}
+.app:hover{transform:translateY(-3px);border-color:var(--a2);box-shadow:0 8px 24px var(--glow)}
+.ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--a1),var(--a2));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 8px}
+.app b{font-size:14px;display:block}.app small{color:var(--muted);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.head{display:flex;gap:14px;align-items:center}
+.head .ic{margin:0;width:64px;height:64px;font-size:32px;flex:none}
+h1{font-size:19px;margin:0 0 2px}h3{margin:0 0 10px}
+.meta{color:var(--muted);font-size:13px;margin:0}.desc{color:var(--muted);font-size:14px;margin:12px 0 0}
+.back{display:inline-block;margin-bottom:12px;color:var(--a1);text-decoration:none;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--ok));transition:width .4s}
+.cnt{font-size:13px;color:var(--muted);margin:0 0 8px}
+.task,.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.num{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.task.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.t{flex:1;font-size:14px}
+button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;cursor:pointer;font-size:14px}
+button.g{background:var(--line);color:var(--text)}button.r{background:#dc2626}
+button:disabled{background:var(--line);color:var(--muted);cursor:default}
+.task.done button{background:transparent;color:var(--ok);font-weight:600}
+#dl{width:100%;padding:14px;font-size:16px;font-weight:600}#dl.on{background:var(--ok)}
+.note{text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 30px}footer a{color:var(--a1)}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.warn{font-size:12px;color:var(--muted);background:var(--line);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="logo" href="#home" id="siteName"></a><p class="tag" id="siteTag"></p></div></header>
+<div class="wrap" id="view"></div>
+<footer>📢 <a id="tgLink" target="_blank" rel="noopener">Telegram চ্যানেল</a><br>© <span id="yr"></span> <span id="ft"></span></footer>
+
+<script>
+/* ===== ডিফল্ট ডেটা (অ্যাডমিন প্যানেল থেকে এক্সপোর্ট করা ডেটা এখানে বসাবেন) ===== */
+var DATA = {
+  site:{ name:"TechNovaXBD", tagline:"সেরা Android অ্যাপ, সবার আগে", telegram:"https://t.me/TechNovaXBD",
+    ads:["https://example.com/ad1","https://example.com/ad2","https://example.com/ad3"], wait:10,
+    passHash:"240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9" },
+  apps:[
+    { id:"app-one", name:"অ্যাপ ওয়ান", icon:"🎮", cat:"গেম", ver:"1.0", size:"25 MB", android:"8+", desc:"এখানে অ্যাপের বর্ণনা লিখুন।", link:"https://example.com/app1.apk" },
+    { id:"app-two", name:"অ্যাপ টু", icon:"🛠️", cat:"টুলস", ver:"2.3", size:"12 MB", android:"7+", desc:"এখানে অ্যাপের বর্ণনা লিখুন।", link:"https://example.com/app2.apk" }
+  ]
+};
+/* ============================================================================ */
+
+var $ = function(s){ return document.querySelector(s); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+var D, view = $("#view"), cat = "সব", q = "", authed = false;
+function load(){ try{ var d = localStorage.getItem("tn_draft"); if(d) return JSON.parse(d); }catch(e){} return JSON.parse(JSON.stringify(DATA)); }
+function save(){ try{ localStorage.setItem("tn_draft", JSON.stringify(D)); }catch(e){} }
+function applySite(){
+  $("#siteName").textContent = D.site.name; $("#siteTag").textContent = D.site.tagline;
+  $("#tgLink").href = D.site.telegram; $("#ft").textContent = D.site.name; $("#yr").textContent = new Date().getFullYear();
+}
+
+function home(){
+  var cats = ["সব"]; D.apps.forEach(function(a){ if(cats.indexOf(a.cat)<0) cats.push(a.cat); });
+  view.innerHTML = '<div class="hero"><h2>'+esc(D.site.name)+'</h2><p>'+esc(D.site.tagline)+'</p></div><input id="s" placeholder="🔍 অ্যাপ খুঁজুন" value="'+esc(q)+'"><div class="cats" id="cats"></div><div class="grid" id="grid"></div>';
+  cats.forEach(function(c){ var b=document.createElement("span"); b.className="chip"+(c===cat?" on":""); b.textContent=c; b.onclick=function(){cat=c;home();}; $("#cats").appendChild(b); });
+  $("#s").oninput = function(e){ q=e.target.value; list(); }; list();
+}
+function list(){
+  var g=$("#grid"), n=0; g.innerHTML="";
+  D.apps.forEach(function(a){
+    if((cat!=="সব"&&a.cat!==cat)||a.name.toLowerCase().indexOf(q.toLowerCase())<0) return; n++;
+    g.insertAdjacentHTML("beforeend",'<a class="app" href="#'+esc(a.id)+'"><div class="ic">'+esc(a.icon)+'</div><b>'+esc(a.name)+'</b><small>'+esc(a.cat)+' • '+esc(a.size)+'</small></a>');
+  });
+  if(!n) g.innerHTML='<p class="empty">কোনো অ্যাপ পাওয়া যায়নি</p>';
+}
+
+function detail(a){
+  var tasks=[{title:"Telegram চ্যানেলে জয়েন করুন",btn:"জয়েন",link:D.site.telegram}];
+  D.site.ads.forEach(function(l,i){ if(l) tasks.push({title:"অ্যাড "+(i+1)+" দেখুন",btn:"ওপেন",link:l}); });
+  var done=0,total=tasks.length;
+  view.innerHTML='<a class="back" href="#home">← সব অ্যাপ</a><div class="card"><div class="head"><div class="ic">'+esc(a.icon)+'</div><div><h1>'+esc(a.name)+'</h1><p class="meta">ভার্সন '+esc(a.ver)+' • '+esc(a.size)+' • Android '+esc(a.android)+'</p></div></div><p class="desc">'+esc(a.desc)+'</p></div><div class="card"><div class="bar"><i id="fill"></i></div><p class="cnt" id="cnt"></p><div id="tasks"></div></div><button id="dl" disabled>🔒 আগে সব টাস্ক শেষ করুন</button><p class="note">প্রতিটি টাস্কে ক্লিক করলে নতুন ট্যাব খুলবে। কিছুক্ষণ অপেক্ষা করলে টাস্ক সম্পূর্ণ হবে।</p>';
+  function upd(){ $("#fill").style.width=(done/total*100)+"%"; $("#cnt").textContent=done+"/"+total+" টাস্ক সম্পন্ন";
+    if(done===total){ var d=$("#dl"); d.disabled=false; d.className="on"; d.textContent="⬇️ ডাউনলোড করুন"; } }
+  tasks.forEach(function(t,i){
+    var row=document.createElement("div"); row.className="task";
+    row.innerHTML='<div class="num">'+(i+1)+'</div><div class="t">'+t.title+'</div>';
+    var b=document.createElement("button"); b.textContent=t.btn;
+    b.onclick=function(){ window.open(t.link,"_blank","noopener"); b.disabled=true; var s=D.site.wait; b.textContent=s+" সে.";
+      var iv=setInterval(function(){ s--; if(s>0){b.textContent=s+" সে.";return;} clearInterval(iv);
+        row.className="task done"; row.querySelector(".num").textContent="✓"; b.textContent="সম্পন্ন"; done++; upd(); },1000); };
+    row.appendChild(b); $("#tasks").appendChild(row);
+  });
+  $("#dl").onclick=function(){ if(done===total) window.location.href=a.link; }; upd();
+}
+
+/* ===== অ্যাডমিন প্যানেল (লিংক: আপনার-সাইট/#tn-admin) ===== */
+function sha(s){ return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join(""); }); }
+function admin(){
+  if(!authed){
+    view.innerHTML='<div class="card"><h3>🔐 অ্যাডমিন লগইন</h3><input id="pw" type="password" placeholder="পাসওয়ার্ড"><button id="go">লগইন</button><p class="note" id="msg"></p></div>';
+    $("#go").onclick=function(){ sha($("#pw").value).then(function(h){ if(h===D.site.passHash){ authed=true; adminHome(); } else $("#msg").textContent="ভুল পাসওয়ার্ড"; }); };
+    return;
+  }
+  adminHome();
+}
+function adminHome(){
+  var h='<div class="card"><h3>⚙️ অ্যাডমিন প্যানেল</h3><div class="tabs"><button id="nw">+ নতুন অ্যাপ</button><button class="g" id="st">সেটিংস</button><button class="g" id="ex">এক্সপোর্ট</button><button class="g" id="lo">লগআউট</button></div>';
+  D.apps.forEach(function(a,i){ h+='<div class="row"><div class="t">'+esc(a.icon)+' '+esc(a.name)+'<br><span class="meta">'+esc(a.cat)+' • '+esc(a.ver)+'</span></div><button class="g" data-e="'+i+'">এডিট</button><button class="r" data-d="'+i+'">মুছুন</button></div>'; });
+  view.innerHTML=h+'</div><div class="warn">এখানকার পরিবর্তন শুধু আপনার এই ব্রাউজারে দেখা যাবে। সবার জন্য চালু করতে "এক্সপোর্ট" থেকে ডেটা কপি করে ফাইলে বসান।</div>';
+  $("#nw").onclick=function(){ appForm(-1); }; $("#st").onclick=settings; $("#ex").onclick=exportData;
+  $("#lo").onclick=function(){ authed=false; location.hash="home"; };
+  view.querySelectorAll("[data-e]").forEach(function(b){ b.onclick=function(){ appForm(+b.dataset.e); }; });
+  view.querySelectorAll("[data-d]").forEach(function(b){ b.onclick=function(){ var i=+b.dataset.d; if(b.dataset.c){ D.apps.splice(i,1); save(); adminHome(); } else { b.dataset.c=1; b.textContent="নিশ্চিত?"; } }; });
+}
+var FIELDS=[["id","আইডি (ইংরেজি অক্ষর/হাইফেন)"],["name","অ্যাপের নাম"],["icon","আইকন (ইমোজি)"],["cat","ক্যাটাগরি"],["ver","ভার্সন"],["size","সাইজ"],["android","Android ভার্সন"],["link","APK ডাউনলোড লিংক"]];
+function appForm(i){
+  var a=i>=0?D.apps[i]:{icon:"📱"}, h='<div class="card"><h3>'+(i>=0?"অ্যাপ এডিট":"নতুন অ্যাপ")+'</h3>';
+  FIELDS.forEach(function(f){ h+='<label>'+f[1]+'</label><input id="f_'+f[0]+'" value="'+esc(a[f[0]])+'">'; });
+  h+='<label>বর্ণনা</label><textarea id="f_desc" rows="3">'+esc(a.desc)+'</textarea><button id="sv">সেভ</button> <button class="g" id="cn">বাতিল</button><p class="note" id="msg"></p></div>';
+  view.innerHTML=h; $("#cn").onclick=adminHome;
+  $("#sv").onclick=function(){ var o={}; FIELDS.forEach(function(f){ o[f[0]]=$("#f_"+f[0]).value.trim(); }); o.desc=$("#f_desc").value.trim();
+    if(!/^[a-z0-9-]+$/i.test(o.id)||!o.name){ $("#msg").textContent="আইডি (শুধু ইংরেজি অক্ষর, সংখ্যা, হাইফেন) ও নাম দিন"; return; }
+    if(D.apps.some(function(x,k){ return x.id===o.id&&k!==i; })){ $("#msg").textContent="এই আইডি আগে ব্যবহার হয়েছে"; return; }
+    if(i>=0) D.apps[i]=o; else D.apps.push(o); save(); adminHome(); };
+}
+function settings(){
+  var s=D.site;
+  view.innerHTML='<div class="card"><h3>সাইট সেটিংস</h3><label>সাইটের নাম</label><input id="n" value="'+esc(s.name)+'"><label>ট্যাগলাইন</label><input id="t" value="'+esc(s.tagline)+'"><label>Telegram লিংক</label><input id="tg" value="'+esc(s.telegram)+'"><label>অ্যাড লিংক ১</label><input id="a0" value="'+esc(s.ads[0])+'"><label>অ্যাড লিংক ২</label><input id="a1" value="'+esc(s.ads[1])+'"><label>অ্যাড লিংক ৩</label><input id="a2" value="'+esc(s.ads[2])+'"><label>অপেক্ষার সময় (সেকেন্ড)</label><input id="w" type="number" value="'+esc(s.wait)+'"><label>নতুন পাসওয়ার্ড (না বদলাতে চাইলে খালি রাখুন)</label><input id="np" type="password"><button id="sv">সেভ</button> <button class="g" id="cn">বাতিল</button></div>';
+  $("#cn").onclick=adminHome;
+  $("#sv").onclick=function(){ s.name=$("#n").value.trim()||s.name; s.tagline=$("#t").value.trim(); s.telegram=$("#tg").value.trim();
+    s.ads=[$("#a0").value.trim(),$("#a1").value.trim(),$("#a2").value.trim()]; s.wait=Math.max(3,+$("#w").value||10);
+    var p=$("#np").value; function fin(){ save(); applySite(); adminHome(); } if(p) sha(p).then(function(h){ s.passHash=h; fin(); }); else fin(); };
+}
+function exportData(){
+  view.innerHTML='<div class="card"><h3>এক্সপোর্ট</h3><p class="meta">নিচের লেখা কপি করে ফাইলের <b>var DATA = ...;</b> অংশের বদলে বসান।</p><textarea id="ta" rows="12" readonly>var DATA = '+esc(JSON.stringify(D,null,1))+';</textarea><button id="cp">কপি করুন</button> <button class="g" id="cn">ফিরে যান</button> <button class="r" id="rs">ড্রাফট মুছুন</button><p class="note" id="msg"></p></div>';
+  $("#cn").onclick=adminHome;
+  $("#cp").onclick=function(){ $("#ta").select(); try{ document.execCommand("copy"); $("#msg").textContent="কপি হয়েছে"; }catch(e){ $("#msg").textContent="লেখা সিলেক্ট করে নিজে কপি করুন"; } };
+  $("#rs").onclick=function(){ try{ localStorage.removeItem("tn_draft"); }catch(e){} D=load(); applySite(); adminHome(); };
+}
+
+function route(){
+  var id=location.hash.replace("#",""), a=D.apps.filter(function(x){return x.id===id;})[0];
+  window.scrollTo(0,0);
+  if(id==="tn-admin"){ document.title="Admin"; admin(); }
+  else if(a){ document.title=a.name+" - "+D.site.name; detail(a); }
+  else { document.title=D.site.name; home(); }
+}
+D=load(); applySite();
+window.addEventListener("hashchange",route); route();
+</script>
+</body>
+</html>
