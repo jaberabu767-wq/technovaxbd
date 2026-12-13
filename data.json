@@ -11,17 +11,5 @@
   "wait": 10,
   "passHash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9"
  },
- "apps": [
-  {
-   "id": "app-two",
-   "name": "অ্যাপ টু",
-   "icon": "🛠️",
-   "cat": "টুলস",
-   "ver": "2.3",
-   "size": "12 MB",
-   "android": "7+",
-   "desc": "এখানে অ্যাপের বর্ণনা লিখুন।",
-   "link": "https://example.com/app2.apk"
-  }
- ]
+ "apps": []
 }
