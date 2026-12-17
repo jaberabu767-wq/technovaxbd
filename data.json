@@ -14,11 +14,11 @@
   "yt1": "https://youtube.com/@technovaxbd_official?si=0zt2Mqm-jnYiJe-2",
   "howto": "https://youtube.com/@technovaxbd_official?si=0zt2Mqm-jnYiJe-2",
   "adCodes": {
-   "home": "",
-   "app1": "",
-   "app2": "",
-   "social": "",
-   "pop": ""
+   "home": "<script>\n  atOptions = {\n    'key' : '51522375107527c28ab67311a0f2c74f',\n    'format' : 'iframe',\n    'height' : 250,\n    'width' : 300,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/51522375107527c28ab67311a0f2c74f\"></script>",
+   "app1": "<script async fetchpriority=\"high\" data-cfasync=\"false\" src=\"https://bellnewyork.org/21/b53854a9ee0b75c19ab2b2dc5095b513\"></script>\n<div id=\"container-b53854a9ee0b75c19ab2b2dc5095b513\"></div>",
+   "app2": "<script>\n  atOptions = {\n    'key' : '2880bf79e9b365471e88ee9061796909',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bellnewyork.org/22/2880bf79e9b365471e88ee9061796909\"></script>",
+   "social": "<script data-cfasync=\"false\" src=\"https://bellnewyork.org/14/77fba849bbfdefbda4f7b31f8139d1cf\"></script>",
+   "pop": "<script data-cfasync=\"false\" src=\"https://accountut.com/1/62d09277fa23da1867fae1b1d038e26e\"></script>"
   },
   "taskWait": 6
  },
