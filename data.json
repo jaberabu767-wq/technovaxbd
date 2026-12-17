@@ -10,7 +10,17 @@
   ],
   "wait": 10,
   "passHash": "9b9bb45fb2daf879094e4e2a5f9070c16e1cd66a8789c95c902a9181074fabeb",
-  "adWait": 15
+  "adWait": 15,
+  "yt1": "https://youtube.com/@technovaxbd_official?si=0zt2Mqm-jnYiJe-2",
+  "howto": "https://youtube.com/@technovaxbd_official?si=0zt2Mqm-jnYiJe-2",
+  "adCodes": {
+   "home": "",
+   "app1": "",
+   "app2": "",
+   "social": "",
+   "pop": ""
+  },
+  "taskWait": 6
  },
  "apps": [
   {
