@@ -16,8 +16,8 @@
   "adCodes": {
    "home": "",
    "app1": "",
-   "app2": "",
-   "social": "<script>(function(s){s.dataset.zone='12511068',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>",
+   "app2": "<script>(function(s){s.dataset.zone='12511068',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>",
+   "social": "",
    "pop": "<script>(function(s){s.dataset.zone='12510779',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>",
    "pop2": "<script src=\"https://quge5.com/88/tag.min.js\" data-zone=\"324959\" async data-cfasync=\"false\"></script>"
   },
