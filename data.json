@@ -62,7 +62,7 @@
   },
   {
    "id": "Video",
-   "name": "TîkTøk Mötiôn",
+   "name": "TîkTøk Möd",
    "icon": "",
    "cat": "Apps",
    "ver": "",
@@ -194,6 +194,23 @@
    "desc": "",
    "descEn": "",
    "img": "https://technovaxbd.jaberabu767.workers.dev/icons/motion-1798004027835.png"
+  },
+  {
+   "id": "audio",
+   "name": "𝗦𝗽𝗼𝘁𝗶𝗳y.Lite",
+   "icon": "📱",
+   "cat": "Apps",
+   "ver": "7.0.1",
+   "size": "",
+   "android": "11+",
+   "link": "https://www.mediafire.com/file/s0362xqt0l7opin/Spotify+Lite.apk/file",
+   "video": "https://uplcm.com/4/12510796",
+   "catEn": "",
+   "rating": "",
+   "dl": "",
+   "desc": "",
+   "descEn": "",
+   "img": "https://technovaxbd.jaberabu767.workers.dev/icons/audio-1798200230684.jpg"
   }
  ]
 }
