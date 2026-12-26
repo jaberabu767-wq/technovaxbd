@@ -23,7 +23,9 @@
   },
   "taskWait": 6,
   "yt2": "",
-  "likeWait": 5
+  "likeWait": 5,
+  "unlockMin": 5,
+  "reportTo": "https://wa.me/8801712484784?s=t"
  },
  "apps": [
   {
