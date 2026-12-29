@@ -25,7 +25,15 @@
   "yt2": "",
   "likeWait": 5,
   "unlockMin": 5,
-  "reportTo": "https://t.me/JABER_VAI77"
+  "reportTo": "https://t.me/JABER_VAI77",
+  "theme": "winter",
+  "themeFx": true,
+  "adCaps": {
+   "push": 24,
+   "inpage": 2,
+   "vig": 6,
+   "multi": 6
+  }
  },
  "apps": [
   {
