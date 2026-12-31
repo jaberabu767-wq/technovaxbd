@@ -18,7 +18,7 @@
    "pop2": "",
    "push": "<script src=\"https://5gvci.com/act/files/tag.min.js?z=12511243\" data-cfasync=\"false\" async></script>",
    "inpage": "",
-   "vig": "",
+   "vig": "<script>(function(s){s.dataset.zone='12516626',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>",
    "multi": ""
   },
   "taskWait": 6,
@@ -29,10 +29,10 @@
   "theme": "winter",
   "themeFx": true,
   "adCaps": {
-   "push": 24,
-   "inpage": 2,
-   "vig": 6,
-   "multi": 6
+   "push": 2,
+   "inpage": 1,
+   "vig": 1,
+   "multi": 1
   }
  },
  "apps": [
