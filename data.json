@@ -23,7 +23,7 @@
   },
   "taskWait": 6,
   "yt2": "",
-  "likeWait": 3,
+  "likeWait": 1,
   "unlockMin": 5,
   "reportTo": "https://t.me/JABER_VAI77",
   "theme": "winter",
@@ -33,6 +33,13 @@
    "inpage": 1,
    "vig": 1,
    "multi": 1
+  },
+  "likeFinal": true,
+  "adCapSec": {
+   "push": 7200,
+   "inpage": 3600,
+   "vig": 3600,
+   "multi": 3600
   }
  },
  "apps": [
